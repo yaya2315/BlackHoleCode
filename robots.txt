@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yaya2315.github.io/BlackHoleCode/sitemap.xml

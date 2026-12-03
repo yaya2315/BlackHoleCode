@@ -364,6 +364,74 @@ details[open] p { animation: faq-in .28s var(--ease); }
 .fab:hover { transform: scale(1.06); }
 .fab.is-away { opacity: 0; visibility: hidden; transform: translateY(12px); }
 
+/* ---------- El logo viaja por la página (js/viajero.js) ---------- */
+.perch { display: none; pointer-events: none; }
+.viajero { position: fixed; left: 0; top: 0; z-index: 35; width: 560px; height: 560px; transform-origin: 0 0; pointer-events: none; }
+.viajero svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; transition: opacity .16s linear; }
+.viajero .viajero__claro, .viajero.is-light .viajero__oscuro { opacity: 0; }
+.viajero.is-light .viajero__claro { opacity: 1; }
+.viajero.is-parked, .estela.is-parked { visibility: hidden; }
+.viajero.is-over { z-index: 45; }
+.estela { position: fixed; inset: 0; z-index: 34; pointer-events: none; overflow: hidden; }
+.estela svg { width: 100%; height: 100%; max-width: none; fill: none; stroke: rgb(243 240 250 / .42); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 2 8; }
+.estela.is-light svg { stroke: rgb(8 7 13 / .38); }
+.pulso { position: fixed; z-index: 34; border: 1.5px solid var(--horizonte); border-radius: 50%; opacity: 0; pointer-events: none; }
+.pulso.is-light { border-color: var(--vacio); }
+/* con el menú abierto o una ficha encima, el logo se aparta */
+.top.is-open ~ .viajero, .top.is-open ~ .estela, .top.is-open ~ .pulso { visibility: hidden; }
+.hero.logo-fuera .hero__mark { visibility: hidden; }
+
+/* Cada sección le reserva su sitio, para que nunca tape el texto */
+.con-viajero .perch { display: block; width: var(--s); height: var(--s); }
+.con-viajero .services .head, .con-viajero .quote .head { max-width: none; grid-template-columns: minmax(0, 760px) minmax(0, 1fr); column-gap: 32px; align-items: center; }
+.con-viajero .head > .perch { --s: 150px; grid-column: 2; grid-row: 1 / span 2; justify-self: center; }
+.con-viajero .row { position: relative; grid-template-columns: 96px minmax(0, 4fr) minmax(0, 5fr) auto; column-gap: 32px; }
+.con-viajero .row > .perch { --s: 88px; }
+.row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--horizonte); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.row.is-here::after { transform: scaleX(1); }
+.row h3 { transition: translate .5s var(--ease); }
+.row.is-here h3 { translate: 8px 0; }
+.row.is-here .btn { background: var(--horizonte); border-color: var(--horizonte); color: var(--vacio); }
+
+.con-viajero .track__runner { display: none; }
+.steps h3, .steps p { transition: translate .5s var(--ease); }
+.steps__n { transition: border-color .3s, background-color .3s, color .3s, opacity .2s; }
+
+.summary.is-here .orbit__core, .summary.is-here .orbit__photon { opacity: 0; }
+
+.con-viajero .faq__grid { column-gap: 128px; }
+.con-viajero .faq__side > .perch { --s: 128px; margin: 40px auto 0; }
+.con-viajero .close .wrap { position: relative; }
+.con-viajero .close .perch { --s: 176px; position: absolute; top: -34px; right: calc(var(--gutter) + 48px); }
+.direct a { transition: background-color .2s, padding .4s var(--ease); }
+
+@media (min-width: 961px) {
+  .con-viajero .track { padding-top: 140px; }
+  .con-viajero .track__line { top: 161px; }
+  .con-viajero .steps li.is-here h3, .con-viajero .steps li.is-here p { translate: 0 8px; }
+}
+/* Proceso fijado: el logo recorre los cuatro pasos mientras el visitante baja */
+@media (min-width: 961px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .con-viajero .process { height: 230vh; padding: 0; }
+  .con-viajero .process > .wrap { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; height: 100vh; height: 100svh; padding-top: var(--top); }
+}
+
+@media (max-width: 960px) {
+  .con-viajero .services .head, .con-viajero .quote .head { grid-template-columns: minmax(0, 1fr); }
+  .con-viajero .head > .perch { --s: 76px; grid-column: 1; grid-row: auto; order: -1; justify-self: start; }
+  .con-viajero .row { grid-template-columns: minmax(0, 1fr); }
+  .con-viajero .row > .perch { --s: 58px; position: absolute; top: 22px; right: 0; }
+  .con-viajero .row h3 { padding-right: 74px; }
+  .row.is-here h3 { translate: none; }
+  .con-viajero .steps li.is-here .steps__n { opacity: 0; }
+  .con-viajero .faq__grid { column-gap: 40px; }
+  .con-viajero .faq__side > .perch { --s: 76px; order: -1; margin: 0 0 16px; }
+  .faq__side { display: flex; flex-direction: column; }
+  /* en celular el logo remata la página debajo del contacto, a la vista al llegar al final */
+  .con-viajero .close .wrap { display: flex; flex-direction: column; }
+  .con-viajero .close .perch { --s: 124px; position: static; order: 1; align-self: center; margin-top: 36px; }
+}
+
 /* ---------- Páginas de texto ---------- */
 .doc { max-width: 760px; padding-block: calc(var(--top) + 56px) 96px; display: grid; gap: 18px; }
 .doc h1 { font-size: clamp(2rem, 5vw, 3rem); }

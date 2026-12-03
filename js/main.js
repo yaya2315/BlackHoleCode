@@ -67,7 +67,7 @@
       var inView = function (el) { if (!el) return false; var r = el.getBoundingClientRect(); return r.top < vh * 0.85 && r.bottom > vh * 0.15; };
       var hideFab = inView(quote) || inView(closing) || (hero && hero.getBoundingClientRect().bottom > vh * 0.6);
 
-      if (t) {
+      if (t && !document.documentElement.classList.contains('con-viajero')) {
         var progress = small
           ? clamp((vh * 0.65 - t.top) / t.height)
           : clamp((vh * 0.82 - t.top) / (vh * 0.5));

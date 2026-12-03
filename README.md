@@ -51,6 +51,8 @@ Luego en **Settings → Pages** escribe el dominio y marca **Enforce HTTPS**.
 | Instagram y Facebook | `js/config.js` → `redes` |
 | Textos de "cómo se hizo" | Bloques `<dialog class="case">` en `index.html` |
 | Agregar un proyecto | En `index.html`, copia una tarjeta `<li class="orb">` y su `<dialog class="case">`. Usa el mismo nombre corto (solo letras minúsculas) en `data-orb`, `data-case`, `id="trabajo-nombre"` y el enlace `#trabajo-nombre`, y ajusta el "Siguiente trabajo" |
+| Cómo se porta la mascota | `js/viajero.js` → `FOLLOW` (cuánto sigue al cursor), `beside` (a qué distancia) y `peek` (cómo se asoma) |
+| Por dónde pasa el logo | `js/viajero.js` → lista `stations`; el tamaño de cada sitio se ajusta en `css/styles.css` (`.perch`) |
 | Preguntas frecuentes | Bloques `<details>` en `index.html` |
 | Colores | Variables al inicio de `css/styles.css` |
 

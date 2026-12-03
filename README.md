@@ -5,10 +5,10 @@ Sitio estático (HTML, CSS y JavaScript). No necesita instalar ni compilar nada.
 ## Verlo en tu computadora
 
 ```powershell
-python -m http.server 8765
+python -m http.server 8791
 ```
 
-Abre http://localhost:8765
+Abre http://localhost:8791
 
 ## Publicar en GitHub Pages
 
@@ -49,7 +49,8 @@ Luego en **Settings → Pages** escribe el dominio y marca **Enforce HTTPS**.
 |-----|-------|
 | WhatsApp y correo | `js/config.js` y los enlaces `wa.me` / `mailto:` de `index.html` y `privacidad.html` |
 | Instagram y Facebook | `js/config.js` → `redes` |
-| Agregar un proyecto | En `index.html`, copia un bloque `<article class="project">` completo y cambia textos, enlace e imágenes de `assets/img/proyectos/` |
+| Textos de "cómo se hizo" | Bloques `<dialog class="case">` en `index.html` |
+| Agregar un proyecto | En `index.html`, copia una tarjeta `<li class="orb">` y su `<dialog class="case">`. Usa el mismo nombre corto (solo letras minúsculas) en `data-orb`, `data-case`, `id="trabajo-nombre"` y el enlace `#trabajo-nombre`, y ajusta el "Siguiente trabajo" |
 | Preguntas frecuentes | Bloques `<details>` en `index.html` |
 | Colores | Variables al inicio de `css/styles.css` |
 

@@ -1,11 +1,11 @@
-/* Campo de gravedad de la portada: la materia cae en espiral hacia el isotipo
-   y el puntero la desvía. Monocromo: el único punto naranja es el del logo. */
+/* Campo de gravedad de la portada: la materia cae en espiral hacia el isotipo,
+   se acelera cuando se abre la órbita y el puntero la desvía.
+   Monocromo: el único punto naranja es el del logo. */
 (function () {
   'use strict';
   var canvas = document.querySelector('[data-field]');
   var core = document.querySelector('[data-core]');
   var hero = document.querySelector('[data-hero]');
-  var toggle = document.querySelector('[data-motion-toggle]');
   if (!canvas || !core || !hero) return;
   var ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -14,6 +14,7 @@
   var GLYPHS = ['{', '}', '<', '>', '/', ';', '(', ')'];
   var w = 0, h = 0, cx = 0, cy = 0, hole = 100, reach = 600;
   var parts = [], visible = true, paused = false, raf = 0, last = 0;
+  var base = 100, size = 1, wanted = 1, kick = 0; // el agujero se encoge junto con el logo
   var pointer = { x: -9999, y: -9999, k: 0, target: 0 };
 
   function spawn(p, anywhere) {
@@ -33,13 +34,17 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cx = c.left - box.left + c.width / 2;
     cy = c.top - box.top + c.height / 2;
-    hole = c.width * 0.62;
+    base = core.offsetWidth * 0.58;
+    wanted = size = hero.getAttribute('data-state') === 'orbita' ? recede() : 1;
+    hole = base * size;
     reach = Math.max(Math.hypot(cx, cy), Math.hypot(w - cx, h - cy), hole * 2);
     var count = w < 700 ? 130 : 300;
     parts = [];
     for (var i = 0; i < count; i++) parts.push(spawn({}, true));
     draw(0);
   }
+
+  function recede() { return parseFloat(getComputedStyle(core).getPropertyValue('--recede')) || 0.56; }
 
   function place(r, a) {
     var x = cx + Math.cos(a) * r;
@@ -56,6 +61,9 @@
 
   function draw(dt) {
     ctx.clearRect(0, 0, w, h);
+    size += (wanted - size) * Math.min(1, dt * 3.5);
+    hole = base * size;
+    kick *= Math.exp(-dt * 2.2);
     // Anillos de órbita, como en la portada de la marca
     ctx.lineWidth = 1;
     ctx.strokeStyle = 'rgba(243,240,250,.075)';
@@ -64,7 +72,7 @@
     });
     pointer.k += (pointer.target - pointer.k) * Math.min(1, dt * 6);
     var depth = Math.max(0, Math.min(1, window.scrollY / Math.max(1, h)));
-    var boost = 1 + depth * 5;
+    var boost = 1 + depth * 5 + kick;
     ctx.lineCap = 'round';
     ctx.font = '500 12px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
@@ -78,8 +86,6 @@
       var near = (p.r - hole) / (hole * 0.5);       // se desvanece en el horizonte
       var alpha = p.light * Math.max(0, Math.min(1, near)) * Math.max(0.15, 1 - p.r / (reach * 1.15));
       var head = place(p.r, p.a);
-      // detrás del texto la materia baja de intensidad para no estorbar la lectura
-      if (w > 960 ? head[0] < w * 0.56 : head[1] > cy + hole) alpha *= 0.3;
       if (p.glyph) {
         ctx.fillStyle = 'rgba(201,196,218,' + (alpha * 0.85).toFixed(3) + ')';
         ctx.fillText(p.glyph, head[0], head[1]);
@@ -105,15 +111,12 @@
     if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
   }
 
-  if (toggle) {
-    toggle.hidden = calm.matches;
-    toggle.addEventListener('click', function () {
-      paused = !paused;
-      toggle.setAttribute('aria-pressed', String(paused));
-      toggle.textContent = paused ? 'Reanudar movimiento' : 'Pausar movimiento';
-      sync();
-    });
-  }
+  hero.addEventListener('bhc:motion', function (e) { paused = e.detail.paused; sync(); });
+  hero.addEventListener('bhc:orbit', function (e) {
+    wanted = e.detail.open ? recede() : 1;
+    if (calm.matches || paused) { size = wanted; draw(0); return; }
+    kick = e.detail.open ? 7 : 3;
+  });
   hero.addEventListener('pointermove', function (e) {
     var b = hero.getBoundingClientRect();
     pointer.x = e.clientX - b.left; pointer.y = e.clientY - b.top; pointer.target = 1;
@@ -126,7 +129,7 @@
     new IntersectionObserver(function (en) { visible = en[en.length - 1].isIntersecting; sync(); }).observe(hero);
   }
   document.addEventListener('visibilitychange', sync);
-  calm.addEventListener('change', function () { if (toggle) toggle.hidden = calm.matches; draw(0); sync(); });
+  calm.addEventListener('change', function () { draw(0); sync(); });
 
   var timer = 0;
   if ('ResizeObserver' in window) {

@@ -1,4 +1,4 @@
-/* Navegación, galerías y efectos ligados al scroll */
+/* Navegación, galerías de cada trabajo y efectos ligados al scroll */
 (function () {
   'use strict';
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -49,12 +49,10 @@
 
   function initScroll() {
     var top = $('[data-top]');
-    var projects = $$('[data-project]');
     var track = $('[data-track]');
     var steps = track ? $$('.steps li', track) : [];
     var fab = $('[data-fab]');
     var quote = $('#cotizar'), closing = $('#contacto'), hero = $('[data-hero]');
-    var pinned = window.matchMedia('(min-width: 961px) and (min-height: 700px)');
     var ticking = false;
     var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
 
@@ -65,21 +63,9 @@
       if (top) top.classList.toggle('is-solid', window.scrollY > 24);
 
       // Lectura primero, escritura después
-      var rects = projects.map(function (p) { return p.getBoundingClientRect(); });
       var t = track && track.getBoundingClientRect();
       var inView = function (el) { if (!el) return false; var r = el.getBoundingClientRect(); return r.top < vh * 0.85 && r.bottom > vh * 0.15; };
       var hideFab = inView(quote) || inView(closing) || (hero && hero.getBoundingClientRect().bottom > vh * 0.6);
-
-      projects.forEach(function (p, i) {
-        var r = rects[i];
-        if (!calm.matches) {
-          var through = clamp((vh - r.top) / (vh + r.height));
-          p.style.setProperty('--par', ((0.5 - through) * (small ? 40 : 90)).toFixed(1));
-        }
-        var next = rects[i + 1];
-        var covered = next && pinned.matches ? clamp(1 - (next.top - r.top) / r.height) : 0;
-        p.style.setProperty('--sink', (1 - covered * 0.06).toFixed(4));
-      });
 
       if (t) {
         var progress = small
@@ -95,24 +81,6 @@
     window.addEventListener('resize', ask);
     window.addEventListener('load', ask);
     frame();
-  }
-
-  // Tarjetas apiladas: si el foco cae en una tarjeta tapada, desplazarse hasta verla
-  function initStackFocus() {
-    var stack = $('[data-stack]');
-    if (!stack) return;
-    var items = $$('[data-project]', stack);
-    stack.addEventListener('focusin', function (e) {
-      var item = e.target.closest('[data-project]');
-      var i = items.indexOf(item);
-      var after = items[i + 1];
-      if (!after || getComputedStyle(item).position !== 'sticky') return;
-      if (after.getBoundingClientRect().top >= e.target.getBoundingClientRect().bottom) return;
-      var gap = parseFloat(getComputedStyle(stack).rowGap) || 0;
-      var offset = items.slice(0, i).reduce(function (sum, p) { return sum + p.offsetHeight + gap; }, 0);
-      var y = window.scrollY + stack.getBoundingClientRect().top + offset - parseFloat(getComputedStyle(item).top);
-      window.scrollTo({ top: y, behavior: 'instant' });
-    });
   }
 
   function initSpy() {
@@ -145,5 +113,5 @@
     });
   }
 
-  [initMenu, initGalleries, initScroll, initStackFocus, initSpy, initExtras].forEach(safe);
+  [initMenu, initGalleries, initScroll, initSpy, initExtras].forEach(safe);
 })();

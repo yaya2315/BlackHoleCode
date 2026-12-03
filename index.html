@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261202b">
+  <link rel="stylesheet" href="css/styles.css?v=20261202d">
 
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
@@ -64,6 +64,8 @@
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c-.3 3.3 3.2 6.800 6.500 6.500l.5-1.7-2.200-1-1 1c-1.2-.4-2.1-1.3-2.600-2.500l1-1-1-2.200Z" fill="currentColor"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.500Z" fill="currentColor"/></symbol>
   </svg>
 
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -89,19 +91,17 @@
 
   <main id="contenido">
 
-    <section class="hero" id="inicio" data-hero>
+    <section class="hero" id="inicio" data-hero data-state="reposo">
+      <span class="hero__anchor" id="trabajos"></span>
       <canvas class="hero__field" data-field aria-hidden="true"></canvas>
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <h1>Páginas web que atraen clientes a tu negocio</h1>
-          <p class="lead">Somos Black Hole Code. Diseñamos y programamos desde cero para negocios de El Salvador: sitios rápidos, listos para el celular y hechos para que te escriban.</p>
-          <div class="actions">
-            <a class="btn btn--primary" href="#cotizar">Cotizar mi página <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--ghost" href="#trabajos">Ver trabajos</a>
-          </div>
-        </div>
+      <h1 class="sr">Black Hole Code: páginas web que atraen clientes a tu negocio</h1>
+      <p class="sr">Diseñamos y programamos desde cero para negocios de El Salvador: sitios rápidos, listos para el celular y hechos para que te escriban.</p>
+
+      <div class="stage" data-stage>
+        <svg class="stage__path" data-path aria-hidden="true" focusable="false"><path/></svg>
         <div class="hero__mark" data-core aria-hidden="true">
           <svg class="iso" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="24.4" fill="#08070D"/>
             <g fill="none" stroke="#F3F0FA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
               <path class="iso__l" d="M33 27.8 A42 42 0 0 0 18.6 52.7 L10 60 L18.6 67.3 A42 42 0 0 0 33 92.2"/>
               <path class="iso__r" d="M87 27.8 A42 42 0 0 1 101.4 52.7 L110 60 L101.4 67.3 A42 42 0 0 1 87 92.2"/>
@@ -112,106 +112,208 @@
             </g>
           </svg>
         </div>
+        <div class="dock__set dock__set--idle">
+          <a class="btn btn--big" href="#trabajos" data-open-works>Ver trabajos</a>
+          <a class="btn btn--primary btn--sm" href="#cotizar">Cotizar</a>
+        </div>
+        <h2 class="sr">Trabajos que hemos hecho</h2>
+        <ul class="works" data-works>
+            <li class="orb" data-orb="hornilla">
+              <a class="orb__link" href="#trabajo-hornilla" draggable="false">
+                <span class="orb__shot"><img src="assets/img/proyectos/hornilla-desktop.webp" alt="" width="1440" height="900" decoding="async" fetchpriority="low" draggable="false"></span>
+                <span class="orb__bar"><span class="orb__name">La Hornilla de Zaid</span><span class="orb__cta">Apreciar<span class="sr"> cómo se hizo</span></span></span>
+              </a>
+            </li>
+            <li class="orb" data-orb="mtaheat">
+              <a class="orb__link" href="#trabajo-mtaheat" draggable="false">
+                <span class="orb__shot"><img src="assets/img/proyectos/mtaheat-desktop.webp" alt="" width="1440" height="900" decoding="async" fetchpriority="low" draggable="false"></span>
+                <span class="orb__bar"><span class="orb__name">More Than Air and Heating</span><span class="orb__cta">Apreciar<span class="sr"> cómo se hizo</span></span></span>
+              </a>
+            </li>
+            <li class="orb" data-orb="astranova">
+              <a class="orb__link" href="#trabajo-astranova" draggable="false">
+                <span class="orb__shot"><img src="assets/img/proyectos/astranova-desktop.webp" alt="" width="1440" height="900" decoding="async" fetchpriority="low" draggable="false"></span>
+                <span class="orb__bar"><span class="orb__name">Astra Nova</span><span class="orb__cta">Apreciar<span class="sr"> cómo se hizo</span></span></span>
+              </a>
+            </li>
+        </ul>
       </div>
-      <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false" hidden>Pausar movimiento</button>
-    </section>
 
-    <section class="work" id="trabajos" aria-labelledby="t-trabajos">
-      <div class="wrap">
-        <header class="head">
-          <h2 id="t-trabajos">Trabajos que ya están en línea</h2>
-          <p>No son maquetas. Entra a cualquiera y pruébalo desde tu celular.</p>
-        </header>
-
-        <div class="stack" data-stack>
-
-          <article class="project" data-project>
-            <div class="project__card">
-              <div class="project__info">
-                <h3>La Hornilla de Zaid</h3>
-                <p class="project__kind">Comida mexicana a domicilio, Sonsonate</p>
-                <p>Un sitio para vender: la comida entra por los ojos y el pedido está a un toque.</p>
-                <ul class="ticks">
-                  <li>Menú y pedido en línea</li>
-                  <li>Opiniones de clientes</li>
-                  <li>Acceso al canal de WhatsApp</li>
-                </ul>
-                <div class="actions">
-                  <a class="btn btn--light" href="https://yaya2315.github.io/la-hornilla-de-zaid/" target="_blank" rel="noopener">Visitar sitio <svg aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(se abre en otra pestaña)</span></a>
-                  <button class="link" type="button" data-quote data-ref="La Hornilla de Zaid">Quiero algo así</button>
-                </div>
-              </div>
-              <div class="project__media" data-gallery>
-                <div class="screen"><img data-main src="assets/img/proyectos/hornilla-desktop.webp" alt="Portada de La Hornilla de Zaid: tacos y salsas con botón para pedir en línea" width="1440" height="900" loading="lazy" decoding="async"></div>
-                <img class="phone" src="assets/img/proyectos/hornilla-movil.webp" alt="La Hornilla de Zaid vista en un celular" width="585" height="1266" loading="lazy" decoding="async">
-                <div class="thumbs" role="group" aria-label="Pantallas de La Hornilla de Zaid">
-                  <button type="button" aria-pressed="true" data-src="assets/img/proyectos/hornilla-desktop.webp" data-alt="Portada de La Hornilla de Zaid: tacos y salsas con botón para pedir en línea">Portada</button>
-                  <button type="button" aria-pressed="false" data-src="assets/img/proyectos/hornilla-detalle1.webp" data-alt="Sección de opiniones de clientes y canal de WhatsApp">Opiniones</button>
-                  <button type="button" aria-pressed="false" data-src="assets/img/proyectos/hornilla-detalle2.webp" data-alt="Canal de WhatsApp y pie de página">Canal y pie</button>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project" data-project>
-            <div class="project__card">
-              <div class="project__info">
-                <h3>More Than Air and Heating</h3>
-                <p class="project__kind">Aire acondicionado y calefacción, Arizona</p>
-                <p>Un sitio de servicios en dos idiomas, pensado para que el cliente llame o pida un estimado sin buscar.</p>
-                <ul class="ticks">
-                  <li>Inglés y español</li>
-                  <li>Termómetro interactivo de verano e invierno</li>
-                  <li>Llamada, WhatsApp y solicitud de estimado</li>
-                </ul>
-                <div class="actions">
-                  <a class="btn btn--light" href="https://mtaheat.com/" target="_blank" rel="noopener">Visitar sitio <svg aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(se abre en otra pestaña)</span></a>
-                  <button class="link" type="button" data-quote data-ref="More Than Air and Heating">Quiero algo así</button>
-                </div>
-              </div>
-              <div class="project__media" data-gallery>
-                <div class="screen"><img data-main src="assets/img/proyectos/mtaheat-desktop.webp" alt="Portada de More Than Air and Heating con termómetro interactivo" width="1440" height="900" loading="lazy" decoding="async"></div>
-                <img class="phone" src="assets/img/proyectos/mtaheat-movil.webp" alt="More Than Air and Heating visto en un celular" width="585" height="1266" loading="lazy" decoding="async">
-                <div class="thumbs" role="group" aria-label="Pantallas de More Than Air and Heating">
-                  <button type="button" aria-pressed="true" data-src="assets/img/proyectos/mtaheat-desktop.webp" data-alt="Portada de More Than Air and Heating con termómetro interactivo">Portada</button>
-                  <button type="button" aria-pressed="false" data-src="assets/img/proyectos/mtaheat-detalle1.webp" data-alt="Sección de credenciales de la empresa">Credenciales</button>
-                  <button type="button" aria-pressed="false" data-src="assets/img/proyectos/mtaheat-detalle2.webp" data-alt="Pie de página con datos de contacto">Contacto</button>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project" data-project>
-            <div class="project__card">
-              <div class="project__info">
-                <h3>Astra Nova</h3>
-                <p class="project__kind">Experiencia interactiva sobre el universo</p>
-                <p>Un sitio para explorar: se gira, se toca y se juega mientras se aprende.</p>
-                <ul class="ticks">
-                  <li>Sistema solar que se puede girar</li>
-                  <li>Modo historia por capítulos</li>
-                  <li>Puzzles interactivos</li>
-                </ul>
-                <div class="actions">
-                  <a class="btn btn--light" href="https://yaya2315.github.io/AstraNova/" target="_blank" rel="noopener">Visitar sitio <svg aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(se abre en otra pestaña)</span></a>
-                  <button class="link" type="button" data-quote data-ref="Astra Nova">Quiero algo así</button>
-                </div>
-              </div>
-              <div class="project__media" data-gallery>
-                <div class="screen"><img data-main src="assets/img/proyectos/astranova-desktop.webp" alt="Portada de Astra Nova con el título Explora sin límites" width="1440" height="900" loading="lazy" decoding="async"></div>
-                <img class="phone" src="assets/img/proyectos/astranova-movil.webp" alt="Astra Nova visto en un celular" width="585" height="1266" loading="lazy" decoding="async">
-                <div class="thumbs" role="group" aria-label="Pantallas de Astra Nova">
-                  <button type="button" aria-pressed="true" data-src="assets/img/proyectos/astranova-desktop.webp" data-alt="Portada de Astra Nova con el título Explora sin límites">Portada</button>
-                  <button type="button" aria-pressed="false" data-src="assets/img/proyectos/astranova-detalle1.webp" data-alt="Modo historia de Astra Nova">Historia</button>
-                  <button type="button" aria-pressed="false" data-src="assets/img/proyectos/astranova-detalle2.webp" data-alt="Sistema solar interactivo de Astra Nova">Sistema solar</button>
-                </div>
-              </div>
-            </div>
-          </article>
-
+      <div class="dock">
+        <div class="dock__set dock__set--orbit">
+          <button class="round" type="button" data-turn="-1" aria-label="Trabajo anterior"><svg class="flip" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="round" type="button" data-turn="1" aria-label="Trabajo siguiente"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <a class="btn btn--ghost btn--sm" href="#inicio" data-close-works>Volver</a>
+          <a class="btn btn--primary btn--sm" href="#cotizar">Cotizar</a>
         </div>
       </div>
+      <button class="round motion-toggle" type="button" data-motion-toggle aria-pressed="false" aria-label="Pausar movimiento" hidden><svg class="motion-toggle__pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="motion-toggle__play" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <p class="sr" role="status" data-orbit-status></p>
     </section>
+
+    <dialog class="case" id="trabajo-hornilla" data-case="hornilla" aria-labelledby="c-hornilla">
+      <div class="case__bar">
+        <div class="wrap case__row">
+          <button class="btn btn--ghost btn--sm" type="button" data-case-close><svg class="flip" aria-hidden="true"><use href="#i-arrow"/></svg> Volver<span class="case__long"> a la órbita</span></button>
+          <button class="link" type="button" data-share>Copiar enlace</button>
+        </div>
+        <p class="case__copied" role="status" data-shared></p>
+      </div>
+      <div class="wrap case__body">
+        <div class="case__top">
+          <div class="project__info">
+            <h2 id="c-hornilla" tabindex="-1">La Hornilla de Zaid</h2>
+            <p class="project__kind">Comida mexicana a domicilio, Sonsonate</p>
+            <p>Empezó como la vitrina de un restaurante y también ayuda a atenderlo: el cliente pide, el equipo lo recibe y la cocina lo prepara.</p>
+            <div class="actions">
+              <a class="btn btn--light" href="https://yaya2315.github.io/la-hornilla-de-zaid/" target="_blank" rel="noopener">Visitar sitio <svg aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(se abre en otra pestaña)</span></a>
+              <button class="link" type="button" data-quote data-ref="La Hornilla de Zaid">Quiero algo así</button>
+            </div>
+          </div>
+          <div class="project__media" data-gallery>
+            <div class="screen"><img data-main src="assets/img/proyectos/hornilla-desktop.webp" alt="Portada de La Hornilla de Zaid: tacos y salsas con botón para pedir en línea" width="1440" height="900" loading="lazy" decoding="async"></div>
+            <img class="phone" src="assets/img/proyectos/hornilla-movil.webp" alt="La Hornilla de Zaid vista en un celular" width="585" height="1266" loading="lazy" decoding="async">
+            <div class="thumbs" role="group" aria-label="Pantallas de La Hornilla de Zaid">
+              <button type="button" aria-pressed="true" data-src="assets/img/proyectos/hornilla-desktop.webp" data-alt="Portada de La Hornilla de Zaid: tacos y salsas con botón para pedir en línea">Portada</button>
+              <button type="button" aria-pressed="false" data-src="assets/img/proyectos/hornilla-detalle1.webp" data-alt="Sección de opiniones de clientes y canal de WhatsApp">Opiniones</button>
+              <button type="button" aria-pressed="false" data-src="assets/img/proyectos/hornilla-detalle2.webp" data-alt="Canal de WhatsApp y pie de página">Canal y pie</button>
+            </div>
+          </div>
+        </div>
+        <section aria-labelledby="m-hornilla">
+          <h3 id="m-hornilla">Cómo se hizo</h3>
+          <ul class="made">
+            <li><h4>Lo que ve el cliente</h4><p>Inicio, menú, pedido y ubicación. El pedido se arma en un carrito, se marca la ubicación en un mapa y se envía por WhatsApp.</p></li>
+            <li><h4>Un panel para manejarlo</h4><p>Platillos, categorías, bebidas, extras, promociones y respuestas a reseñas se cambian desde el panel, sin tocar el código.</p></li>
+            <li><h4>Del salón a la cocina</h4><p>Se toman pedidos para comer ahí, para llevar o a domicilio, y la pantalla de cocina se actualiza en tiempo real.</p></li>
+            <li><h4>Tickets, historial y fidelidad</h4><p>Impresión de tickets en impresora térmica por Bluetooth, historial de pedidos por fechas y una tarjeta de sellos para clientes.</p></li>
+          </ul>
+        </section>
+        <section aria-labelledby="q-hornilla">
+          <h3 id="q-hornilla">Con qué se hizo</h3>
+          <ul class="tech">
+            <li>React</li>
+            <li>TypeScript</li>
+            <li>Tailwind CSS</li>
+            <li>Vite</li>
+            <li>Firebase</li>
+            <li>Leaflet</li>
+            <li>JavaScript</li>
+            <li>GitHub Pages</li>
+          </ul>
+        </section>
+        <p class="case__next">Siguiente trabajo: <a href="#trabajo-mtaheat" data-case-go>More Than Air and Heating</a></p>
+      </div>
+    </dialog>
+
+    <dialog class="case" id="trabajo-mtaheat" data-case="mtaheat" aria-labelledby="c-mtaheat">
+      <div class="case__bar">
+        <div class="wrap case__row">
+          <button class="btn btn--ghost btn--sm" type="button" data-case-close><svg class="flip" aria-hidden="true"><use href="#i-arrow"/></svg> Volver<span class="case__long"> a la órbita</span></button>
+          <button class="link" type="button" data-share>Copiar enlace</button>
+        </div>
+        <p class="case__copied" role="status" data-shared></p>
+      </div>
+      <div class="wrap case__body">
+        <div class="case__top">
+          <div class="project__info">
+            <h2 id="c-mtaheat" tabindex="-1">More Than Air and Heating</h2>
+            <p class="project__kind">Aire acondicionado y calefacción, Arizona</p>
+            <p>Un sitio de servicios en dos idiomas que reemplazó al anterior en Wix, pensado para que el cliente llame o pida un estimado sin buscar.</p>
+            <div class="actions">
+              <a class="btn btn--light" href="https://mtaheat.com/" target="_blank" rel="noopener">Visitar sitio <svg aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(se abre en otra pestaña)</span></a>
+              <button class="link" type="button" data-quote data-ref="More Than Air and Heating">Quiero algo así</button>
+            </div>
+          </div>
+          <div class="project__media" data-gallery>
+            <div class="screen"><img data-main src="assets/img/proyectos/mtaheat-desktop.webp" alt="Portada de More Than Air and Heating con termómetro interactivo" width="1440" height="900" loading="lazy" decoding="async"></div>
+            <img class="phone" src="assets/img/proyectos/mtaheat-movil.webp" alt="More Than Air and Heating visto en un celular" width="585" height="1266" loading="lazy" decoding="async">
+            <div class="thumbs" role="group" aria-label="Pantallas de More Than Air and Heating">
+              <button type="button" aria-pressed="true" data-src="assets/img/proyectos/mtaheat-desktop.webp" data-alt="Portada de More Than Air and Heating con termómetro interactivo">Portada</button>
+              <button type="button" aria-pressed="false" data-src="assets/img/proyectos/mtaheat-detalle1.webp" data-alt="Sección de credenciales de la empresa">Credenciales</button>
+              <button type="button" aria-pressed="false" data-src="assets/img/proyectos/mtaheat-detalle2.webp" data-alt="Pie de página con datos de contacto">Contacto</button>
+            </div>
+          </div>
+        </div>
+        <section aria-labelledby="m-mtaheat">
+          <h3 id="m-mtaheat">Cómo se hizo</h3>
+          <ul class="made">
+            <li><h4>Verano e invierno en la portada</h4><p>Un termómetro interactivo cambia entre calor y frío, la misma idea del logo nuevo: mitad sol, mitad copo de nieve.</p></li>
+            <li><h4>En inglés y en español</h4><p>Un botón cambia el idioma de todo el sitio. Las secciones se deslizan de lado, como páginas.</p></li>
+            <li><h4>Pensado para que llamen</h4><p>Botón de llamada, WhatsApp, solicitud de estimado con el mensaje ya escrito y un mapa de la zona de servicio.</p></li>
+            <li><h4>El cliente lo actualiza</h4><p>Un panel instalable en el celular para aprobar reseñas, subir fotos y videos y cambiar las imágenes del sitio.</p></li>
+          </ul>
+        </section>
+        <section aria-labelledby="q-mtaheat">
+          <h3 id="q-mtaheat">Con qué se hizo</h3>
+          <ul class="tech">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Firebase</li>
+            <li>Leaflet y OpenStreetMap</li>
+            <li>Google Analytics con consentimiento</li>
+            <li>GitHub Pages</li>
+            <li>Dominio propio</li>
+          </ul>
+        </section>
+        <p class="case__next">Siguiente trabajo: <a href="#trabajo-astranova" data-case-go>Astra Nova</a></p>
+      </div>
+    </dialog>
+
+    <dialog class="case" id="trabajo-astranova" data-case="astranova" aria-labelledby="c-astranova">
+      <div class="case__bar">
+        <div class="wrap case__row">
+          <button class="btn btn--ghost btn--sm" type="button" data-case-close><svg class="flip" aria-hidden="true"><use href="#i-arrow"/></svg> Volver<span class="case__long"> a la órbita</span></button>
+          <button class="link" type="button" data-share>Copiar enlace</button>
+        </div>
+        <p class="case__copied" role="status" data-shared></p>
+      </div>
+      <div class="wrap case__body">
+        <div class="case__top">
+          <div class="project__info">
+            <h2 id="c-astranova" tabindex="-1">Astra Nova</h2>
+            <p class="project__kind">Experiencia interactiva sobre el universo</p>
+            <p>Un sitio para explorar: se gira, se toca y se juega mientras se aprende.</p>
+            <div class="actions">
+              <a class="btn btn--light" href="https://yaya2315.github.io/AstraNova/" target="_blank" rel="noopener">Visitar sitio <svg aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(se abre en otra pestaña)</span></a>
+              <button class="link" type="button" data-quote data-ref="Astra Nova">Quiero algo así</button>
+            </div>
+          </div>
+          <div class="project__media" data-gallery>
+            <div class="screen"><img data-main src="assets/img/proyectos/astranova-desktop.webp" alt="Portada de Astra Nova con el título Explora sin límites" width="1440" height="900" loading="lazy" decoding="async"></div>
+            <img class="phone" src="assets/img/proyectos/astranova-movil.webp" alt="Astra Nova visto en un celular" width="585" height="1266" loading="lazy" decoding="async">
+            <div class="thumbs" role="group" aria-label="Pantallas de Astra Nova">
+              <button type="button" aria-pressed="true" data-src="assets/img/proyectos/astranova-desktop.webp" data-alt="Portada de Astra Nova con el título Explora sin límites">Portada</button>
+              <button type="button" aria-pressed="false" data-src="assets/img/proyectos/astranova-detalle1.webp" data-alt="Modo historia de Astra Nova">Historia</button>
+              <button type="button" aria-pressed="false" data-src="assets/img/proyectos/astranova-detalle2.webp" data-alt="Sistema solar interactivo de Astra Nova">Sistema solar</button>
+            </div>
+          </div>
+        </div>
+        <section aria-labelledby="m-astranova">
+          <h3 id="m-astranova">Cómo se hizo</h3>
+          <ul class="made">
+            <li><h4>Un sistema solar en 3D</h4><p>Los planetas llevan texturas propias y la escena se puede girar y explorar desde el navegador.</p></li>
+            <li><h4>Modo historia</h4><p>Cinco capítulos, desde el origen hasta el destino del universo, cada uno con un reto: ordenar, responder, verdadero o falso o conectar.</p></li>
+            <li><h4>Misiones que se juegan</h4><p>Seis minijuegos inspirados en misiones espaciales, con tres niveles de dificultad y un modo accesible.</p></li>
+            <li><h4>Viajar por capas</h4><p>La navegación avanza con un efecto de acercamiento sobre un fondo de aurora generado en vivo.</p></li>
+          </ul>
+        </section>
+        <section aria-labelledby="q-astranova">
+          <h3 id="q-astranova">Con qué se hizo</h3>
+          <ul class="tech">
+            <li>Next.js</li>
+            <li>React</li>
+            <li>TypeScript</li>
+            <li>Three.js</li>
+            <li>Framer Motion</li>
+            <li>Tailwind CSS</li>
+            <li>GitHub Pages</li>
+          </ul>
+        </section>
+        <p class="case__next">Siguiente trabajo: <a href="#trabajo-hornilla" data-case-go>La Hornilla de Zaid</a></p>
+      </div>
+    </dialog>
 
     <section class="services" id="servicios" aria-labelledby="t-servicios">
       <div class="wrap">
@@ -476,9 +578,10 @@
     <svg aria-hidden="true"><use href="#i-chat"/></svg>
   </a>
 
-  <script src="js/config.js?v=20261202b" defer></script>
-  <script src="js/main.js?v=20261202b" defer></script>
-  <script src="js/gravity.js?v=20261202b" defer></script>
-  <script src="js/cotizador.js?v=20261202b" defer></script>
+  <script src="js/config.js?v=20261202d" defer></script>
+  <script src="js/main.js?v=20261202d" defer></script>
+  <script src="js/gravity.js?v=20261202d" defer></script>
+  <script src="js/orbita.js?v=20261202d" defer></script>
+  <script src="js/cotizador.js?v=20261202d" defer></script>
 </body>
 </html>

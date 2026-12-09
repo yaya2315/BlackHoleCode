@@ -4,6 +4,7 @@
   var form = document.querySelector('[data-form]');
   if (!form) return;
   var cfg = window.BHC || {};
+  var t = cfg.t || function (k) { return k; }, track = cfg.track || function () {};
   var $ = function (s, c) { return (c || form).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || form).querySelectorAll(s)); };
 
@@ -71,22 +72,33 @@
     document.querySelector('.orbit__core').style.transform = 'scale(' + (1 + Math.min(list.length, 12) / 30).toFixed(3) + ')';
     var n = list.length;
     document.querySelector('[data-orbit-count]').textContent =
-      n === 0 ? 'Aún no marcas funciones.' : n === 1 ? '1 función en órbita.' : n + ' funciones en órbita.';
+      n === 0 ? t('orbit.none') : n === 1 ? t('orbit.one') : t('orbit.many', { n: n });
   }
 
   function renderSummary() {
     var d = data();
     var set = function (k, v) { document.querySelector('[data-s="' + k + '"]').textContent = v; };
-    set('tipo', d.tipoTexto || 'Sin elegir');
-    set('funciones', d.funciones.join(', ') || 'Ninguna todavía');
-    set('negocio', d.negocio || 'Sin nombre');
-    set('plazo', d.plazo || 'Sin definir');
+    set('tipo', d.tipoTexto || t('sum.tipo'));
+    set('funciones', d.funciones.join(', ') || t('sum.funciones'));
+    set('negocio', d.negocio || t('sum.negocio'));
+    set('plazo', d.plazo || t('sum.plazo'));
     set('ref', d.ref);
     document.querySelector('[data-s-ref]').hidden = !d.ref;
     $('[data-ref-note]').hidden = !d.ref;
     $('[data-ref-name]').textContent = d.ref;
     $('[data-count]').textContent = field('detalles').value.length;
     renderOrbit(d.funciones);
+    announce();
+  }
+
+  // Avisa a la mascota si ya se puede dar el siguiente paso y cuál es el botón que sigue
+  function announce() {
+    var d = data(), ok = false;
+    if (!form.classList.contains('is-done') && !sending) {
+      ok = [!!d.tipo, d.funciones.length > 0, !!d.negocio, !!d.nombre && !RULES.telefono(d) && !RULES.correo(d)][current];
+    }
+    var el = current < steps.length - 1 ? next : $('button[value="whatsapp"]');
+    form.dispatchEvent(new CustomEvent('bhc:paso', { detail: { step: current, ready: !!ok, el: ok ? el : null } }));
   }
 
   /* ---------- Validación ---------- */
@@ -101,15 +113,15 @@
     return !msg;
   }
   var RULES = {
-    tipo: function (d) { return d.tipo ? '' : 'Elige una opción para continuar. Si no estás seguro, marca “No estoy seguro”.'; },
-    negocio: function (d) { return d.negocio ? '' : 'Escribe el nombre de tu negocio o proyecto.'; },
-    nombre: function (d) { return d.nombre ? '' : 'Escribe tu nombre.'; },
+    tipo: function (d) { return d.tipo ? '' : t('err.tipo'); },
+    negocio: function (d) { return d.negocio ? '' : t('err.negocio'); },
+    nombre: function (d) { return d.nombre ? '' : t('err.nombre'); },
     telefono: function (d) {
-      if (!d.telefono && !d.correo) return 'Deja un WhatsApp o un correo para responderte.';
-      return d.telefono && d.telefono.replace(/\D/g, '').length < 8 ? 'El número está incompleto. Debe tener al menos 8 dígitos.' : '';
+      if (!d.telefono && !d.correo) return t('err.contacto');
+      return d.telefono && d.telefono.replace(/\D/g, '').length < 8 ? t('err.tel') : '';
     },
     correo: function (d) {
-      return d.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.correo) ? 'Revisa el correo. Debe verse como nombre@dominio.com.' : '';
+      return d.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.correo) ? t('err.mail') : '';
     }
   };
   var STEP_RULES = { 0: ['tipo'], 2: ['negocio'], 3: ['nombre', 'telefono', 'correo'] };
@@ -126,6 +138,7 @@
   /* ---------- Pasos ---------- */
   function show(i, focus) {
     current = i;
+    if (i > reached && i > 0) track('Cotizador: paso ' + (i + 1));
     reached = Math.max(reached, i);
     steps.forEach(function (s, n) { s.classList.toggle('is-active', n === i); });
     gotos.forEach(function (b, n) {
@@ -139,6 +152,7 @@
       $('legend', steps[i]).focus({ preventScroll: true });
       if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start' });
     }
+    announce();
   }
   // Avanzar exige que los pasos anteriores estén completos
   function goTo(target) {
@@ -153,20 +167,20 @@
 
   /* ---------- Envío ---------- */
   function message(d) {
-    var lines = ['Hola, Black Hole Code. Quiero cotizar una página web.', '', 'Proyecto: ' + d.tipoTexto];
-    if (d.funciones.length) lines.push('Funciones: ' + d.funciones.join(', '));
-    lines.push('Negocio: ' + d.negocio + (d.rubro ? ' (' + d.rubro + ')' : ''));
-    if (d.web) lines.push('Web o red actual: ' + d.web);
-    if (d.plazo) lines.push('Plazo: ' + d.plazo);
-    if (d.ref) lines.push('Referencia: ' + d.ref);
-    if (d.detalles) lines.push('Detalles: ' + d.detalles);
-    lines.push('', 'Nombre: ' + d.nombre);
-    if (d.telefono) lines.push('WhatsApp: ' + d.telefono);
-    if (d.correo) lines.push('Correo: ' + d.correo);
+    var lines = [t('msg.hola'), '', t('msg.proyecto') + d.tipoTexto];
+    if (d.funciones.length) lines.push(t('msg.funciones') + d.funciones.join(', '));
+    lines.push(t('msg.negocio') + d.negocio + (d.rubro ? ' (' + d.rubro + ')' : ''));
+    if (d.web) lines.push(t('msg.web') + d.web);
+    if (d.plazo) lines.push(t('msg.plazo') + d.plazo);
+    if (d.ref) lines.push(t('msg.ref') + d.ref);
+    if (d.detalles) lines.push(t('msg.detalles') + d.detalles);
+    lines.push('', t('msg.nombre') + d.nombre);
+    if (d.telefono) lines.push(t('msg.wa') + d.telefono);
+    if (d.correo) lines.push(t('msg.correo') + d.correo);
     return lines.join('\n');
   }
   function mailtoHref(d) {
-    return 'mailto:' + cfg.email + '?subject=' + encodeURIComponent('Cotización: ' + d.negocio) +
+    return 'mailto:' + cfg.email + '?subject=' + encodeURIComponent(t('mail.subject') + d.negocio) +
       '&body=' + encodeURIComponent(lastMessage);
   }
   function finish(title, text, link) {
@@ -179,29 +193,29 @@
     if (link) { resultLink.href = link.href; resultLink.textContent = link.label; }
     result.focus({ preventScroll: true });
     form.scrollIntoView({ block: 'start' });
+    announce();
   }
 
   function sendWhatsApp(d) {
     var url = 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent(lastMessage);
     window.open(url, '_blank', 'noopener');
-    finish('Falta un toque: envía el mensaje en WhatsApp',
-      'Preparamos tu pedido en WhatsApp. Presiona enviar allí para que nos llegue. Si no se abrió, usa el botón.',
-      { href: url, label: 'Abrir WhatsApp' });
+    finish(t('wa.title'), t('wa.text'), { href: url, label: t('wa.link') });
+    form.dispatchEvent(new CustomEvent('bhc:enviado', { detail: { confirmed: false } }));
+    track('Cotizador: enviado por WhatsApp');
   }
 
   function sendMail(d) {
-    var button = $('button[value="correo"]'), label = $('[data-mail-label]');
+    var button = $('button[value="correo"]'), label = $('[data-mail-label]'), idle = label.textContent;
     var failed = function () {
-      finish('El correo no se pudo enviar',
-        'Tu pedido sigue guardado. Ábrelo en tu aplicación de correo o cópialo y mándalo por WhatsApp.',
-        { href: mailtoHref(d), label: 'Abrir mi correo' });
+      finish(t('mail.failTitle'), t('mail.failText'), { href: mailtoHref(d), label: t('mail.failLink') });
     };
     if ($('input[name="_honey"]').value) return;
-    sending = true; button.disabled = true; label.textContent = 'Enviando…';
+    sending = true; button.disabled = true; label.textContent = t('mail.sending'); announce();
     var controller = 'AbortController' in window ? new AbortController() : null;
     var timeout = setTimeout(function () { if (controller) controller.abort(); }, 15000);
     var body = {
-      _subject: 'Nueva cotización: ' + d.negocio,
+      _subject: t('mail.owner') + d.negocio,
+      Idioma: cfg.lang === 'en' ? 'English' : 'Español',
       _template: 'table',
       Nombre: d.nombre,
       WhatsApp: d.telefono || 'No indicado',
@@ -225,17 +239,23 @@
       .then(function (r) {
         if (String(r.success) !== 'true') throw new Error(r.message || 'sin confirmación');
         try { localStorage.removeItem(KEY); } catch (e) { /* nada */ }
-        finish('Recibimos tu pedido', 'Te responderemos por ' + (d.telefono ? 'WhatsApp' : 'correo') + ' con una propuesta.', null);
+        finish(t('mail.okTitle'), t('mail.okText', { via: t(d.telefono ? 'via.wa' : 'via.mail') }), null);
+        form.dispatchEvent(new CustomEvent('bhc:enviado', { detail: { confirmed: true } }));
+        track('Cotizador: enviado por correo');
       })
       .catch(function (err) { console.warn('Envío por correo:', err.message); failed(); })
       .then(function () {
         clearTimeout(timeout);
-        sending = false; button.disabled = false; label.textContent = 'Enviar por correo';
+        sending = false; button.disabled = false; label.textContent = idle; announce();
       });
   }
 
   /* ---------- Eventos ---------- */
+  var started = false;
+  function begin() { if (!started) { started = true; track('Cotizador: empezó'); } }
+  form.addEventListener('change', begin);
   form.addEventListener('input', function (e) {
+    begin();
     var name = e.target.name;
     if (name && $('[data-error="' + name + '"]')) fail(name, '');
     if (name === 'correo' && field('telefono').value === '') fail('telefono', '');
@@ -275,19 +295,19 @@
 
   $('[data-copy]').addEventListener('click', function () {
     var note = $('[data-copied]');
-    var no = function () { note.textContent = 'No se pudo copiar. Escríbenos a ' + cfg.email + '.'; };
+    var no = function () { note.textContent = t('copy.fail', { email: cfg.email }); };
     if (!navigator.clipboard) return no();
-    navigator.clipboard.writeText(lastMessage).then(function () { note.textContent = 'Pedido copiado.'; }, no);
+    navigator.clipboard.writeText(lastMessage).then(function () { note.textContent = t('copy.ok'); }, no);
   });
   // Borrar el pedido pide un segundo clic de confirmación
   var resetButton = $('[data-reset]'), resetLabel = resetButton.textContent, resetTimer = 0;
   function disarm() { clearTimeout(resetTimer); resetButton.removeAttribute('data-armed'); resetButton.textContent = resetLabel; }
-  function reopen() { form.classList.remove('is-done'); result.hidden = true; disarm(); }
+  function reopen() { form.classList.remove('is-done'); result.hidden = true; disarm(); announce(); }
   $('[data-back]').addEventListener('click', function () { reopen(); show(3, true); });
   resetButton.addEventListener('click', function () {
     if (!resetButton.hasAttribute('data-armed')) {
       resetButton.setAttribute('data-armed', '');
-      resetButton.textContent = 'Sí, borrar este pedido';
+      resetButton.textContent = t('reset.confirm');
       resetTimer = setTimeout(disarm, 6000);
       return;
     }

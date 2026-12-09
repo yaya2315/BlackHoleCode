@@ -85,7 +85,7 @@
 
   function initSpy() {
     if (!('IntersectionObserver' in window)) return;
-    var links = $$('.nav > a:not(.btn)');
+    var links = $$('.nav > a[href^="#"]:not(.btn)');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         links.forEach(function (a) {

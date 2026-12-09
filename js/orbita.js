@@ -3,6 +3,8 @@
    Direcciones: #trabajos abre la órbita y #trabajo-nombre abre un trabajo. */
 (function () {
   'use strict';
+  var t = (window.BHC && window.BHC.t) || function (k) { return k; };
+  var track = (window.BHC && window.BHC.track) || function () {};
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
@@ -146,7 +148,7 @@
       progress = value ? 1 : 0;
       if (!value) hero.classList.remove('is-live');
     }
-    if (status) status.textContent = value ? orbs.length + ' trabajos en órbita. Elige uno para ver cómo se hizo.' : '';
+    if (status) status.textContent = value ? t('orbit.status', { n: orbs.length }) : '';
     hero.dispatchEvent(new CustomEvent('bhc:orbit', { detail: { open: value } }));
     paint();
     wake();
@@ -159,7 +161,7 @@
     holdUntil = performance.now() + 6000;
     if (calm.matches) { phase = next; goal = null; } else goal = next;
     var front = ((-(k - dir)) % orbs.length + orbs.length) % orbs.length;
-    if (status) status.textContent = 'Al frente: ' + $('.orb__name', orbs[front]).textContent;
+    if (status) status.textContent = t('orbit.front', { name: $('.orb__name', orbs[front]).textContent });
     paint();
     wake();
   }
@@ -227,7 +229,7 @@
       userPaused = !userPaused;
       if (userPaused) speed = 0;
       toggle.setAttribute('aria-pressed', String(userPaused));
-      toggle.setAttribute('aria-label', userPaused ? 'Reanudar movimiento' : 'Pausar movimiento');
+      toggle.setAttribute('aria-label', t(userPaused ? 'motion.resume' : 'motion.pause'));
       hero.dispatchEvent(new CustomEvent('bhc:motion', { detail: { paused: userPaused } }));
       wake();
     });
@@ -263,6 +265,7 @@
     var orb = orbFor(dlg);
     var from = orb && $('a', orb).getBoundingClientRect();
     current = dlg;
+    track('Trabajo abierto: ' + dlg.getAttribute('data-case'));
     if (typeof dlg.showModal !== 'function') dlg.setAttribute('open', '');
     else if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
@@ -322,7 +325,7 @@
       var url = location.href;
       var manual = function () { note.textContent = url; };
       if (!navigator.clipboard) { manual(); return; }
-      navigator.clipboard.writeText(url).then(function () { note.textContent = 'Enlace copiado'; }, manual);
+      navigator.clipboard.writeText(url).then(function () { note.textContent = t('share.copied'); }, manual);
     });
   });
 

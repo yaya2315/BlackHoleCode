@@ -7,5 +7,8 @@ window.BHC = {
   // un correo de activación; después de activarlo, los pedidos llegan solos.
   formEndpoint: 'https://formsubmit.co/ajax/holecodeblack@gmail.com',
   // Pega aquí los enlaces cuando existan las cuentas. Vacío = no se muestran.
-  redes: { instagram: '', facebook: '' }
+  redes: { instagram: '', facebook: '' },
+  // Estadísticas sin cookies con GoatCounter: escribe aquí el código de tu cuenta
+  // (la parte antes de .goatcounter.com, por ejemplo 'blackholecode'). Vacío = no se mide nada.
+  goatcounter: ''
 };

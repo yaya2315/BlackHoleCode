@@ -91,6 +91,10 @@ p { text-wrap: pretty; max-width: 62ch; }
 .top__logo img { height: 34px; width: auto; }
 .nav { display: flex; align-items: center; gap: 28px; }
 .nav > a:not(.btn) { font-size: .9375rem; color: var(--tenue); text-decoration: none; padding: 10px 0; }
+@media (min-width: 961px) {
+  .nav > a.nav__lang { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; padding: 6px 10px; border: 1px solid var(--orbita); border-radius: var(--r-sm); }
+  .nav > a.nav__lang:hover { border-color: var(--horizonte); text-decoration: none; }
+}
 .nav > a:not(.btn):hover, .nav > a[aria-current="true"]:not(.btn) { color: var(--horizonte); text-decoration: underline; text-underline-offset: .5em; }
 .top__menu { display: none; width: 48px; height: 48px; background: none; border: 1px solid var(--orbita); border-radius: var(--r-sm); position: relative; }
 .top__bars, .top__bars::before, .top__bars::after { position: absolute; left: 13px; width: 20px; height: 2px; background: var(--horizonte); border-radius: 2px; transition: transform .22s var(--ease), background-color .1s; }
@@ -380,6 +384,28 @@ details[open] p { animation: faq-in .28s var(--ease); }
 /* con el menú abierto o una ficha encima, el logo se aparta */
 .top.is-open ~ .viajero, .top.is-open ~ .estela, .top.is-open ~ .pulso { visibility: hidden; }
 .hero.logo-fuera .hero__mark { visibility: hidden; }
+.viajero.is-asido { z-index: 45; }
+.viajero__asa { position: fixed; left: 0; top: 0; z-index: 46; display: none; border-radius: 50%; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.viajero__nota { position: fixed; z-index: 47; width: 220px; padding: 10px 14px; background: var(--horizonte); color: var(--vacio); border-radius: 12px; font: 500 .75rem/1.45 var(--mono); opacity: 0; transform: translateY(4px); transition: opacity .25s ease-out, transform .3s var(--ease); pointer-events: none; }
+.viajero__nota.is-on { opacity: 1; transform: none; }
+.viajero__nota:empty { display: none; }
+.top.is-open ~ .viajero__asa, .top.is-open ~ .viajero__nota { display: none !important; }
+
+/* Dormida: respira despacio y le suben unas zzz */
+.zzz { position: fixed; left: 0; top: 0; z-index: 36; width: 0; height: 0; opacity: 0; transition: opacity .35s ease-out; pointer-events: none; color: var(--horizonte); font: 500 calc(var(--s, 76px) * .26) / 1 var(--mono); }
+.zzz.is-light { color: var(--vacio); }
+.zzz.is-on { opacity: 1; }
+.zzz span { position: absolute; left: 0; top: 0; opacity: 0; animation: zzz 3.2s ease-out infinite; }
+.zzz span:nth-child(2) { animation-delay: 1.05s; }
+.zzz span:nth-child(3) { animation-delay: 2.1s; }
+@keyframes zzz { 0% { transform: translate(0, 0) scale(.55); opacity: 0; } 18% { opacity: .95; } 100% { transform: translate(.9em, -2.4em) scale(1.25); opacity: 0; } }
+.viajero.is-dormido .viajero__oscuro, .viajero.is-dormido .viajero__claro { animation: respira 3.6s ease-in-out infinite; }
+@keyframes respira { 50% { transform: scale(1.045); } }
+
+/* Festejo al llegar un pedido */
+.festejo { position: fixed; inset: 0; z-index: 47; overflow: hidden; pointer-events: none; }
+.festejo i { position: absolute; border-radius: 50%; }
+.top.is-open ~ .zzz, .top.is-open ~ .festejo { visibility: hidden; }
 
 /* Cada sección le reserva su sitio, para que nunca tape el texto */
 .con-viajero .perch { display: block; width: var(--s); height: var(--s); }

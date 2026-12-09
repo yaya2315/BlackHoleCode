@@ -17,7 +17,7 @@ const anterior = fs.existsSync(cname)
   : 'https://yaya2315.github.io/BlackHoleCode/';
 const nuevo = `https://${dominio}/`;
 
-for (const archivo of ['index.html', 'privacidad.html', 'sitemap.xml', 'robots.txt']) {
+for (const archivo of ['index.html', 'privacidad.html', 'en/index.html', 'en/privacy.html', 'sitemap.xml', 'robots.txt']) {
   const ruta = path.join(root, archivo);
   const texto = fs.readFileSync(ruta, 'utf8');
   fs.writeFileSync(ruta, texto.split(anterior).join(nuevo));

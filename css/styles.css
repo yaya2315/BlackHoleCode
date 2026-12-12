@@ -362,6 +362,8 @@ details[open] p { animation: faq-in .28s var(--ease); }
 .foot__row img { height: 30px; width: auto; margin-right: auto; }
 .foot ul { list-style: none; padding: 0; display: flex; gap: 20px; }
 .foot a { display: inline-block; padding: 12px 0; }
+.cita-final { margin: 28px 0 0; text-align: center; font: 500 .8125rem/1.5 var(--mono); letter-spacing: .14em; color: var(--apagado); }
+.doc .cita-final { margin-top: 48px; }
 
 .fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 30; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--horizonte); color: var(--vacio); box-shadow: 0 10px 24px -8px rgb(0 0 0 / .6); transition: transform .25s var(--ease), opacity .2s, visibility .2s; }
 .fab svg { width: 28px; height: 28px; }
